@@ -47,12 +47,21 @@ module.exports = async function handler(req, res) {
       }
     );
     if (r.status === 429) return res.status(429).json({ error: "Busy" });
-    if (!r.ok) return res.status(502).json({ error: "Upstream error" });
+    if (!r.ok) {
+      const details = await r.json().catch(() => ({}));
+      console.error("Gemini API error:", r.status,
+      details.error?.status,
+      details.error?.message);
+      return res.status(502).json({
+      error: "Gemini API error",
+      status: r.status
+    });
     const data = await r.json();
     const text = ((data.candidates || [])[0]?.content?.parts || [])
       .map((x) => x.text || "").join("").replace(/```json|```/g, "").trim();
     return res.status(200).json(JSON.parse(text));
   } catch (e) {
+    console.error("Analysis failed:", e.message);
     return res.status(500).json({ error: "Could not analyze" });
   }
 };
