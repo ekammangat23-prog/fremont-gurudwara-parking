@@ -72,6 +72,7 @@ summary{cursor:pointer;color:var(--muted);font-size:16px;padding:12px 0;font-wei
 .btn .pa{color:inherit;opacity:.85;font-size:13px;margin-top:2px}
 .row span{display:block}
 .hint .pa,.sum .pa,.lead .pa{font-size:14px}
+.shot canvas{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -166,11 +167,29 @@ $("go").onclick=function(){
 };
 
 function pa(t,c){return t?"<small class='pa"+(c?" "+c:"")+"' lang='pa'>"+esc(t)+"</small>":""}
+function drawBlurred(url,plates,cb){
+  var im=new Image();
+  im.onload=function(){
+    var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;
+    var x=c.getContext("2d");x.drawImage(im,0,0);
+    plates.slice(0,8).forEach(function(p){
+      var pw=Number(p.w)||0,ph=Number(p.h)||0;if(pw<=0||ph<=0)return;
+      var rx=Math.max(0,(Number(p.x)-pw*.2)*W),ry=Math.max(0,(Number(p.y)-ph*.3)*H);
+      var bw=Math.min(W-rx,pw*1.4*W),bh=Math.min(H-ry,ph*1.6*H);
+      if(!(bw>1&&bh>1))return;
+      var t=document.createElement("canvas");t.width=Math.max(3,Math.round(bw/14));t.height=Math.max(3,Math.round(bh/14));
+      var tx=t.getContext("2d");tx.imageSmoothingQuality="high";tx.drawImage(c,rx,ry,bw,bh,0,0,t.width,t.height);
+      x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(t,0,0,t.width,t.height,rx,ry,bw,bh);
+    });
+    cb(c);
+  };
+  im.src=url;
+}
 function render(r){
   var v=r.verdict,M={correct:["Parked well","ਠੀਕ ਪਾਰਕ ਕੀਤੀ ਹੈ"],slightly_off:["Almost there","ਲਗਭਗ ਠੀਕ ਹੈ"],incorrect:["Please adjust","ਕਿਰਪਾ ਕਰਕੇ ਠੀਕ ਕਰੋ"]},m=M[v]||["Can’t tell","ਪਤਾ ਨਹੀਂ ਲੱਗ ਸਕਿਆ"];
   var h="<h1>"+m[0]+pa(m[1],"big")+"</h1><p class='sum'>"+esc(r.summary)+pa(r.summary_pa)+"</p>";
   var pins=(Array.isArray(r.pins)?r.pins:[]).slice(0,3);
-  h+="<div class='shot'><img alt='Your car' src='"+photos[0].url+"'>";
+  h+="<div class='shot' id='shot'>";
   pins.forEach(function(pn){
     var x=Math.max(.05,Math.min(.95,Number(pn.x)||.5))*100,y=Math.max(.05,Math.min(.95,Number(pn.y)||.5))*100;
     h+="<div class='pin "+(pn.severity==="warn"?"warn":"fail")+"' style='left:"+x+"%;top:"+y+"%'></div>";
@@ -182,6 +201,7 @@ function render(r){
   }else if(v==="correct"){h+="<p class='ok'>Thank you."+pa("ਧੰਨਵਾਦ ਜੀ।")+"</p>"}
   h+="<div style='height:26px'></div><button class='btn' id='again'>Check another car"+pa("ਹੋਰ ਗੱਡੀ ਜਾਂਚੋ")+"</button>";
   $("result").innerHTML=h;show("result");
+  drawBlurred(photos[0].url,Array.isArray(r.plates)?r.plates:[],function(c){var sh=$("shot");if(sh)sh.insertBefore(c,sh.firstChild)});
   $("again").onclick=function(){photos.forEach(function(p){URL.revokeObjectURL(p.url)});photos=[];draw();show("home")};
 }
 

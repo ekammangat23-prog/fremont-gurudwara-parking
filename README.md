@@ -1,20 +1,16 @@
-# Parking Check: put it online for everyone
+# Parking Check: put it online for everyone (free)
 
-You need: a free Vercel account (vercel.com) and an Anthropic API key (console.anthropic.com).
-An adult from the gurdwara committee should own both accounts.
+You need: a free Vercel account (vercel.com) and a free Google AI Studio key (aistudio.google.com/api-keys).
+An adult from the gurdwara should own both accounts.
 
-1. At console.anthropic.com create an API key. In Billing, set a small monthly spend limit (for example $20).
-2. Install Node.js, then in this folder run:  npx vercel
-   (log in, accept the defaults)
-3. In the Vercel dashboard open the project, then Settings, Environment Variables.
-   Add  ANTHROPIC_API_KEY  with your key. Redeploy with:  npx vercel --prod
-4. Open the link Vercel gives you. That is the app. Test it with a photo.
-5. Put that link on your slide and make a QR code for it.
-6. On a phone, "Add to Home Screen" makes it behave like an app.
-
-Optional: in Vercel, Settings, Domains, add something like parking.yourgurdwara.org.
+1. Upload this folder to GitHub and import it into Vercel (Add New, Project, Import, Deploy).
+2. At aistudio.google.com/api-keys create a key. Keep it private.
+3. In Vercel: project, Settings, Environment Variables. Add  GEMINI_API_KEY  with the key. Save.
+4. Deployments, the three dots on the top one, Redeploy.
+5. Open your .vercel.app link and test with a car photo.
+6. Make a QR code of the link for your slide or poster.
 
 Notes
-- Each check costs a small amount on your Anthropic account. The spend limit protects you.
+- The free Gemini tier has daily limits. If many people use it at once it may say "try again".
+- On the free tier Google may use submitted photos to improve its products. Tell users not to include faces or plates, or switch to a paid key later.
 - The per-visitor limit (15 checks an hour) is in api/check.js.
-- Photos are sent for analysis and are not stored by this app.
