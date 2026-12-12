@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parking Check · Gurdwara Sahib Fremont</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta name="theme-color" content="#0d1b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@500;600&family=Young+Serif&display=swap">
+<style>
+:root{--bg:#f6f2ea;--paper:#fffdf8;--ink:#0d1b3a;--muted:#5d667a;--rule:#d9d2c2;--nila:#0d1b3a;--nila-t:#f6f2ea;--kesari:#e8891a;--ok:#1d7a46;--warn:#a15c07;--bad:#b3261e;--serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08111f;--paper:#0f1c33;--ink:#f3eee2;--muted:#9aa6bd;--rule:#223250;--nila:#050c18;--nila-t:#f3eee2;--ok:#5fd08e;--warn:#f0b35a;--bad:#f28b82;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08111f;--paper:#0f1c33;--ink:#f3eee2;--muted:#9aa6bd;--rule:#223250;--nila:#050c18;--nila-t:#f3eee2;--ok:#5fd08e;--warn:#f0b35a;--bad:#f28b82;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.top{background:var(--nila);color:var(--nila-t);padding:calc(18px + env(safe-area-inset-top,0px)) 22px 20px;position:relative;border-bottom:4px solid var(--kesari);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 2l12 12-12 12L2 14z' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E")}
+.top .in{max-width:480px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.gur{font:600 22px/1.2 "Noto Sans Gurmukhi",var(--sans)}
+.city{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+main{max-width:480px;margin:0 auto;padding:30px 22px 44px}
+h1{font:400 38px/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 28px;font-size:18px}
+.arch{position:relative;width:100%;aspect-ratio:4/4.3;border-radius:50% 50% 0 0/34% 34% 0 0;overflow:hidden;background:var(--paper);border:2px solid var(--nila);box-shadow:6px 6px 0 var(--kesari);margin:0 0 30px}
+:root[data-theme="dark"] .arch{border-color:var(--rule)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .arch{border-color:var(--rule)}}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.scan{position:absolute;left:0;right:0;height:3px;background:var(--kesari);box-shadow:0 0 16px var(--kesari);animation:sc 1.8s ease-in-out infinite alternate}
+@keyframes sc{from{top:12%}to{top:96%}}
+.btn{display:block;width:100%;padding:18px 20px;border:2px solid var(--nila);border-radius:2px;background:var(--nila);color:var(--nila-t);font:700 18px var(--sans);letter-spacing:.04em;text-transform:uppercase;text-align:center;cursor:pointer}
+:root[data-theme="dark"] .btn{border-color:var(--kesari);background:var(--kesari);color:#08111f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{border-color:var(--kesari);background:var(--kesari);color:#08111f}}
+.btn:focus-visible,.link:focus-visible{outline:3px solid var(--kesari);outline-offset:3px}
+.btn:disabled{opacity:.4}
+.link{display:block;text-align:center;background:none;border:0;color:var(--ink);font:600 16px var(--sans);padding:16px 0 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--kesari);text-decoration-thickness:2px;text-underline-offset:5px}
+input[type=file]{display:none}
+.thumbs{display:flex;gap:10px;margin:-8px 0 22px}
+.thumb{position:relative;width:64px;height:64px;border:1.5px solid var(--nila);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:0;right:0;width:26px;height:26px;border:0;background:var(--nila);color:var(--nila-t);font-size:16px;line-height:1;cursor:pointer}
+.hint{color:var(--muted);font-size:15px;margin:16px 0 0}
+.err{color:var(--bad);margin:16px 0 0;font-size:16px;font-weight:600}
+.hide{display:none!important}
+.stamp{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}
+.stamp i{width:12px;height:12px;display:block;background:currentColor;transform:rotate(45deg)}
+.stamp.pass{color:var(--ok)}.stamp.warn{color:var(--warn)}.stamp.fail{color:var(--bad)}.stamp.unk{color:var(--muted)}
+.sum{color:var(--muted);margin:0 0 28px}
+.shot{position:relative;line-height:0;margin:0 0 12px;border:2px solid var(--nila)}
+:root[data-theme="dark"] .shot{border-color:var(--rule)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shot{border-color:var(--rule)}}
+.shot img{width:100%;height:auto;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:22px;height:22px;border:2px solid #fff;color:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+.pin.fail{background:#c62828}.pin.warn{background:#d9780a}
+h2{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--kesari);display:inline-block}
+.row{padding:14px 0;border-bottom:1px solid var(--rule)}
+.row b{display:block;font-weight:700}
+.row span{color:var(--muted);font-size:16px}
+.row.tip{display:flex;gap:14px}
+.row.tip i{font:400 22px/1 var(--serif);font-style:normal;color:var(--kesari);flex:none;width:22px}
+.row.tip span{color:var(--ink);font-size:18px}
+.ok{font:400 24px/1.25 var(--serif);margin:0}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--muted);font-size:16px;padding:12px 0;font-weight:600}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:44px;letter-spacing:.04em}
+.pa{display:block;font:500 .74em/1.5 "Noto Sans Gurmukhi",var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:3px;font-style:normal}
+.pa.big{font-size:19px;margin-top:8px}
+.btn .pa{color:inherit;opacity:.85;font-size:13px;margin-top:2px}
+.row span{display:block}
+.hint .pa,.sum .pa,.lead .pa{font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><span class="gur">ਗੁਰਦੁਆਰਾ ਸਾਹਿਬ</span><span class="city">Fremont</span></div></header>
+<main>
+
+<section id="home">
+  <h1>Park with care.<small class="pa big" lang="pa">ਧਿਆਨ ਨਾਲ ਪਾਰਕ ਕਰੋ।</small></h1>
+  <div class="arch" id="arch"></div>
+  <label class="btn" id="take" tabindex="0">Take a photo<small class="pa" lang="pa">ਫੋਟੋ ਖਿੱਚੋ</small><input type="file" accept="image/*" capture="environment" id="f1"></label>
+  <button class="btn hide" id="go">Check parking<small class="pa" lang="pa">ਪਾਰਕਿੰਗ ਜਾਂਚੋ</small></button>
+  <label class="link hide" id="retake">Retake<small class="pa" lang="pa">ਦੁਬਾਰਾ ਖਿੱਚੋ</small><input type="file" accept="image/*" capture="environment" id="f2"></label>
+  <p class="hint" id="hint">Stand back so the whole car and lines show.<small class="pa" lang="pa">ਪਿੱਛੇ ਹਟੋ ਤਾਂ ਜੋ ਪੂਰੀ ਗੱਡੀ ਤੇ ਲਾਈਨਾਂ ਦਿਸਣ।</small></p>
+  <p class="err hide" id="err"></p>
+  <p class="foot">A friendly guide, not an official ruling.<small class="pa" lang="pa">ਇਹ ਸਿਰਫ਼ ਸੇਧ ਹੈ, ਸਰਕਾਰੀ ਫ਼ੈਸਲਾ ਨਹੀਂ।</small></p>
+</section>
+
+<section id="loading" class="hide">
+  <h1 style="font-size:32px">Checking…<small class="pa big" lang="pa">ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</small></h1>
+  <p class="lead">One moment.<small class="pa" lang="pa">ਇੱਕ ਪਲ ਉਡੀਕੋ।</small></p>
+  <div class="arch" id="archL"></div>
+</section>
+
+<section id="result" class="hide"></section>
+
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var photos=[],sample=true;
+var STALL="<svg viewBox='0 0 200 215' fill='none' stroke='currentColor' stroke-width='2' style='color:var(--muted)'><path d='M40 215V95M160 215V95' stroke-dasharray='6 7' opacity='.6'/><rect x='62' y='108' width='76' height='100' rx='14' stroke-width='2.5'/><rect x='72' y='128' width='56' height='26' rx='6' opacity='.7'/><path d='M72 176h56' opacity='.5'/><circle cx='100' cy='60' r='0'/></svg>";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function show(id){["home","loading","result"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});window.scrollTo(0,0)}
+var PA_ERR={"That photo couldn’t be read. Please try another.":"ਇਹ ਫੋਟੋ ਪੜ੍ਹੀ ਨਹੀਂ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ ਦੂਜੀ ਅਜ਼ਮਾਓ।","Permission was declined, so the photo can’t be checked.":"ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਫੋਟੋ ਜਾਂਚੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।","Please wait a minute and try again.":"ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਮਿੰਟ ਉਡੀਕੋ ਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।","Something went wrong. Please try again.":"ਕੁਝ ਗੜਬੜ ਹੋ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।","The photo checker isn’t available here.":"ਫੋਟੋ ਜਾਂਚ ਇੱਥੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"};
+function err(m){var e=$("err");e.innerHTML=m?esc(m)+(PA_ERR[m]?"<small class='pa' lang='pa'>"+PA_ERR[m]+"</small>":""):"";e.classList.toggle("hide",!m)}
+
+function shrink(file){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(function(b){b?res({blob:b,url:URL.createObjectURL(b)}):rej()},"image/jpeg",.85);
+    };
+    im.onerror=function(){URL.revokeObjectURL(u);rej()};
+    im.src=u;
+  });
+}
+function add(file){
+  if(!file)return;
+  shrink(file).then(function(p){photos.forEach(function(o){URL.revokeObjectURL(o.url)});photos=[p];draw();err("")})
+  .catch(function(){err("That photo couldn’t be read. Please try another.")});
+}
+function draw(){
+  var has=photos.length>0;
+  $("arch").innerHTML=has?"<img alt='Your car'>":STALL;
+  if(has)$("arch").firstChild.src=photos[0].url;
+  $("take").classList.toggle("hide",has);
+  $("go").classList.toggle("hide",!has);
+  $("retake").classList.toggle("hide",!has);
+  $("hint").classList.toggle("hide",has);
+  $("go").disabled=!sample;
+  if(has&&!sample)err("The photo checker isn’t available here.");
+}
+$("f1").onchange=function(){add(this.files[0]);this.value=""};
+$("f2").onchange=function(){add(this.files[0]);this.value=""};
+
+function blobToData(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(b)})}
+function check(blobs){
+  return Promise.all(blobs.map(blobToData)).then(function(imgs){
+    return fetch("/api/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({images:imgs})});
+  }).then(function(r){
+    if(r.status===429)throw {code:"rate_limited"};
+    if(!r.ok)throw {code:"failed"};
+    return r.json();
+  });
+}
+
+$("go").onclick=function(){
+  if(!sample)return;
+  err("");
+  $("archL").innerHTML="<img alt='' src='"+photos[photos.length-1].url+"'><div class='scan'></div>";
+  show("loading");
+  check(photos.map(function(p){return p.blob}))
+  .then(render)
+  .catch(function(e){
+    show("home");
+    err(e&&e.code==="not_granted"?"Permission was declined, so the photo can’t be checked.":e&&e.code==="rate_limited"?"Please wait a minute and try again.":"Something went wrong. Please try again.");
+  });
+};
+
+function pa(t,c){return t?"<small class='pa"+(c?" "+c:"")+"' lang='pa'>"+esc(t)+"</small>":""}
+function render(r){
+  var v=r.verdict,M={correct:["Parked well","ਠੀਕ ਪਾਰਕ ਕੀਤੀ ਹੈ"],slightly_off:["Almost there","ਲਗਭਗ ਠੀਕ ਹੈ"],incorrect:["Please adjust","ਕਿਰਪਾ ਕਰਕੇ ਠੀਕ ਕਰੋ"]},m=M[v]||["Can’t tell","ਪਤਾ ਨਹੀਂ ਲੱਗ ਸਕਿਆ"];
+  var h="<h1>"+m[0]+pa(m[1],"big")+"</h1><p class='sum'>"+esc(r.summary)+pa(r.summary_pa)+"</p>";
+  var pins=(Array.isArray(r.pins)?r.pins:[]).slice(0,3);
+  h+="<div class='shot'><img alt='Your car' src='"+photos[0].url+"'>";
+  pins.forEach(function(pn){
+    var x=Math.max(.05,Math.min(.95,Number(pn.x)||.5))*100,y=Math.max(.05,Math.min(.95,Number(pn.y)||.5))*100;
+    h+="<div class='pin "+(pn.severity==="warn"?"warn":"fail")+"' style='left:"+x+"%;top:"+y+"%'></div>";
+  });
+  h+="</div>";
+  var tips=(r.tips||[]).slice(0,2);
+  if(tips.length&&v!=="correct"){
+    h+="<h2>What to do"+pa("ਕੀ ਕਰਨਾ ਹੈ")+"</h2>"+tips.map(function(t,i){return "<div class='row tip'><i>"+(i+1)+"</i><span>"+esc(t)+pa((r.tips_pa||[])[i])+"</span></div>"}).join("");
+  }else if(v==="correct"){h+="<p class='ok'>Thank you."+pa("ਧੰਨਵਾਦ ਜੀ।")+"</p>"}
+  h+="<div style='height:26px'></div><button class='btn' id='again'>Check another car"+pa("ਹੋਰ ਗੱਡੀ ਜਾਂਚੋ")+"</button>";
+  $("result").innerHTML=h;show("result");
+  $("again").onclick=function(){photos.forEach(function(p){URL.revokeObjectURL(p.url)});photos=[];draw();show("home")};
+}
+
+draw();
+})();
+</script>
+</body>
+</html>
