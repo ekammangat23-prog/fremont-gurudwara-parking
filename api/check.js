@@ -53,9 +53,10 @@ module.exports = async function handler(req, res) {
       details.error?.status,
       details.error?.message);
       return res.status(502).json({
-      error: "Gemini API error",
-      status: r.status
-    });
+        error: "Gemini API error",
+        status: r.status
+      });
+    }
     const data = await r.json();
     const text = ((data.candidates || [])[0]?.content?.parts || [])
       .map((x) => x.text || "").join("").replace(/```json|```/g, "").trim();
